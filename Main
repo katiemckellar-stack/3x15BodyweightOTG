@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily Bodyweight Circuit</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #f5f0e8;
+    --warm-tan: #c8a97a;
+    --forest: #3a5c3f;
+    --forest-dark: #2a4430;
+    --forest-light: #4e7a55;
+    --bark: #7a5c3a;
+    --mist: #dce8dc;
+    --charcoal: #2c2c2c;
+    --soft-white: #faf8f4;
+  }
+
+- { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+background-color: var(–cream);
+font-family: ‘DM Sans’, sans-serif;
+color: var(–charcoal);
+min-height: 100vh;
+padding: 2rem 1rem 4rem;
+}
+
+.page-bg {
+position: fixed; inset: 0; z-index: -1;
+background:
+radial-gradient(ellipse 60% 40% at 10% 10%, rgba(58,92,63,0.08) 0%, transparent 60%),
+radial-gradient(ellipse 50% 60% at 90% 90%, rgba(200,169,122,0.12) 0%, transparent 60%),
+var(–cream);
+}
+
+header {
+text-align: center;
+max-width: 700px;
+margin: 0 auto 3rem;
+animation: fadeUp 0.6s ease both;
+}
+
+.eyebrow {
+font-family: ‘DM Sans’, sans-serif;
+font-weight: 500;
+font-size: 0.72rem;
+letter-spacing: 0.22em;
+text-transform: uppercase;
+color: var(–forest-light);
+margin-bottom: 0.6rem;
+}
+
+h1 {
+font-family: ‘Playfair Display’, serif;
+font-size: clamp(2rem, 5vw, 3.2rem);
+font-weight: 900;
+color: var(–forest-dark);
+line-height: 1.1;
+margin-bottom: 0.8rem;
+}
+
+.subtitle {
+font-size: 0.92rem;
+font-weight: 300;
+color: var(–bark);
+letter-spacing: 0.04em;
+}
+
+.divider {
+width: 60px; height: 2px;
+background: linear-gradient(to right, var(–forest), var(–warm-tan));
+margin: 1rem auto 0;
+border-radius: 2px;
+}
+
+.blocks {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+gap: 1.6rem;
+max-width: 1000px;
+margin: 0 auto;
+}
+
+.block {
+background: var(–soft-white);
+border-radius: 18px;
+overflow: hidden;
+box-shadow: 0 4px 24px rgba(42,68,48,0.08), 0 1px 4px rgba(42,68,48,0.06);
+animation: fadeUp 0.6s ease both;
+transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.block:hover {
+transform: translateY(-4px);
+box-shadow: 0 12px 36px rgba(42,68,48,0.13), 0 2px 8px rgba(42,68,48,0.08);
+}
+
+.block:nth-child(2) { animation-delay: 0.1s; }
+.block:nth-child(3) { animation-delay: 0.2s; }
+
+.block-header {
+padding: 1.4rem 1.6rem 1.2rem;
+position: relative;
+overflow: hidden;
+}
+
+.block:nth-child(1) .block-header { background: linear-gradient(135deg, var(–forest-dark) 0%, var(–forest) 100%); }
+.block:nth-child(2) .block-header { background: linear-gradient(135deg, #5c7a40 0%, #7a9e55 100%); }
+.block:nth-child(3) .block-header { background: linear-gradient(135deg, var(–bark) 0%, var(–warm-tan) 100%); }
+
+.block-header::after {
+content: ‘’;
+position: absolute; right: -20px; top: -20px;
+width: 100px; height: 100px;
+border-radius: 50%;
+background: rgba(255,255,255,0.06);
+}
+
+.session-tag {
+font-size: 0.65rem;
+font-weight: 500;
+letter-spacing: 0.2em;
+text-transform: uppercase;
+color: rgba(255,255,255,0.65);
+margin-bottom: 0.3rem;
+}
+
+.session-name {
+font-family: ‘Playfair Display’, serif;
+font-size: 1.5rem;
+font-weight: 700;
+color: #fff;
+line-height: 1.2;
+}
+
+.session-meta {
+margin-top: 0.5rem;
+display: flex;
+gap: 1rem;
+align-items: center;
+}
+
+.meta-pill {
+font-size: 0.7rem;
+font-weight: 500;
+padding: 0.25rem 0.7rem;
+border-radius: 20px;
+background: rgba(255,255,255,0.18);
+color: rgba(255,255,255,0.9);
+letter-spacing: 0.06em;
+}
+
+.focus-badge {
+font-size: 0.68rem;
+color: rgba(255,255,255,0.7);
+font-weight: 300;
+font-style: italic;
+}
+
+.exercises {
+padding: 1.2rem 1.6rem 1.6rem;
+display: flex;
+flex-direction: column;
+gap: 0.6rem;
+}
+
+.ex-row {
+display: grid;
+grid-template-columns: 1.8rem 1fr auto;
+align-items: center;
+gap: 0.7rem;
+padding: 0.7rem 0.9rem;
+border-radius: 10px;
+background: var(–cream);
+border-left: 3px solid transparent;
+transition: background 0.15s ease, border-color 0.15s ease;
+cursor: default;
+}
+
+.block:nth-child(1) .ex-row:hover { background: var(–mist); border-left-color: var(–forest); }
+.block:nth-child(2) .ex-row:hover { background: #edf2e8; border-left-color: #7a9e55; }
+.block:nth-child(3) .ex-row:hover { background: #f5ede0; border-left-color: var(–warm-tan); }
+
+.ex-num {
+font-size: 0.68rem;
+font-weight: 700;
+color: var(–warm-tan);
+text-align: center;
+font-family: ‘Playfair Display’, serif;
+}
+
+.ex-name {
+font-size: 0.88rem;
+font-weight: 500;
+color: var(–charcoal);
+}
+
+.ex-name small {
+display: block;
+font-size: 0.7rem;
+font-weight: 300;
+color: #888;
+margin-top: 0.1rem;
+}
+
+.ex-reps {
+font-size: 0.72rem;
+font-weight: 500;
+color: var(–forest);
+white-space: nowrap;
+text-align: right;
+}
+
+.structure-note {
+margin: 0 1.6rem 1.4rem;
+padding: 0.75rem 1rem;
+border-radius: 10px;
+font-size: 0.75rem;
+font-weight: 400;
+color: #666;
+line-height: 1.5;
+background: rgba(58,92,63,0.05);
+border: 1px solid rgba(58,92,63,0.1);
+}
+
+.structure-note strong {
+color: var(–forest-dark);
+font-weight: 600;
+}
+
+.tips-section {
+max-width: 1000px;
+margin: 2.4rem auto 0;
+padding: 1.6rem 2rem;
+background: var(–forest-dark);
+border-radius: 18px;
+color: var(–mist);
+animation: fadeUp 0.6s 0.3s ease both;
+}
+
+.tips-section h3 {
+font-family: ‘Playfair Display’, serif;
+font-size: 1.1rem;
+color: var(–warm-tan);
+margin-bottom: 1rem;
+font-weight: 700;
+}
+
+.tips-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+gap: 1rem;
+}
+
+.tip {
+display: flex;
+gap: 0.6rem;
+align-items: flex-start;
+}
+
+.tip-icon {
+font-size: 1rem;
+margin-top: 0.05rem;
+flex-shrink: 0;
+}
+
+.tip-text {
+font-size: 0.8rem;
+font-weight: 300;
+line-height: 1.5;
+color: rgba(220,232,220,0.85);
+}
+
+.tip-text strong {
+color: var(–warm-tan);
+font-weight: 500;
+}
+
+@keyframes fadeUp {
+from { opacity: 0; transform: translateY(20px); }
+to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 480px) {
+.blocks { grid-template-columns: 1fr; }
+.tips-section { padding: 1.2rem 1.2rem; }
+}
+</style>
+
+</head>
+<body>
+<div class="page-bg"></div>
+
+<header>
+  <p class="eyebrow">Anywhere · No Equipment · 15 Min</p>
+  <h1>Daily Bodyweight Circuit</h1>
+  <p class="subtitle">Three sessions · Strength · Mobility · Reset</p>
+  <div class="divider"></div>
+</header>
+
+<div class="blocks">
+
+  <!-- MORNING -->
+
+  <div class="block">
+    <div class="block-header">
+      <p class="session-tag">Session 1</p>
+      <p class="session-name">Morning<br>Ignite</p>
+      <div class="session-meta">
+        <span class="meta-pill">⏱ 15 min</span>
+        <span class="meta-pill">🌅 A.M.</span>
+        <span class="focus-badge">Power + Core</span>
+      </div>
+    </div>
+    <div class="exercises">
+      <div class="ex-row">
+        <span class="ex-num">1</span>
+        <span class="ex-name">Inchworm + Push-Up <small>full body wake-up</small></span>
+        <span class="ex-reps">8 reps</span>
+      </div>
+      <div class="ex-row">
+        <span class="ex-num">2</span>
+        <span class="ex-name">Jump Squats <small>or slow squats, low impact</small></span>
+        <span class="ex-reps">15 reps</span>
+      </div>
+      <div class="ex-row">
+        <span class="ex-num">3</span>
+        <span class="ex-name">Push-Ups <small>standard or incline</small></span>
+        <span class="ex-reps">10–15 reps</span>
+      </div>
+      <div class="ex-row">
+        <span class="ex-num">4</span>
+        <span class="ex-name">Reverse Lunges <small>alternating legs</small></span>
+        <span class="ex-reps">10 each</span>
+      </div>
+      <div class="ex-row">
+        <span class="ex-num">5</span>
+        <span class="ex-name">Plank Hold <small>or plank shoulder taps</small></span>
+        <span class="ex-reps">40 sec</span>
+      </div>
+      <div class="ex-row">
+        <span class="ex-num">6</span>
+        <span class="ex-name">Mountain Climbers <small>controlled pace</small></span>
+        <span class="ex-reps">20 reps</span>
+      </div>
+    </div>
+    <div class="structure-note">
+      <strong>Format:</strong> 2 rounds. ~30 sec rest between exercises, 60 sec between rounds. Finish with 1 min deep breathing.
+    </div>
+  </div>
+
+  <!-- MIDDAY -->
+
+  <div class="block">
+    <div class="block-header">
+      <p class="session-tag">Session 2</p>
+      <p class="session-name">Midday<br>Reset</p>
+      <div class="session-meta">
+        <span class="meta-pill">⏱ 15 min</span>
+        <span class="meta-pill">☀️ Midday</span>
+        <span class="focus-badge">Hips + Glutes</span>
+      </div>
+    </div>
+    <div class="exercises">
+      <div class="ex-row">
+        <span class="ex-num">1</span>
+        <span class="ex-name">Glute Bridges <small>2-sec hold at top</small></span>
+        <span class="ex-reps">15 reps</span>
+      </div>
+      <div class="ex-row">
+        <span class="ex-num">2</span>
+        <span class="ex-name">Side-Lying Clamshells <small>each side</small></span>
+        <span class="ex-reps">15 each</span>
+      </div>
+      <div class="ex-row">
+        <span class="ex-num">3</span>
+        <span class="ex-name">Sumo Squats <small>slow + controlled</small></span>
+        <span class="ex-reps">12 reps</span>
+      </div>
+      <div class="ex-row">
+        <span class="ex-num">4</span>
+        <span class="ex-name">Dead Bug <small>opposite arm/leg</small></span>
+        <span class="ex-reps">8 each side</span>
+      </div>
+      <div class="ex-row">
+        <span class="ex-num">5</span>
+        <span class="ex-name">Hip Flexor Stretch <small>low lunge hold</small></span>
+        <span class="ex-reps">45 sec each</span>
+      </div>
+      <div class="ex-row">
+        <span class="ex-num">6</span>
+        <span class="ex-name">Single-Leg Glute Bridge <small>each side</small></span>
+        <span class="ex-reps">10 each</span>
+      </div>
+    </div>
+    <div class="structure-note">
+      <strong>Format:</strong> 2 rounds. This session is intentionally lower intensity — great for desk/sitting recovery and complements your barbell days.
+    </div>
+  </div>
+
+  <!-- EVENING -->
+
+  <div class="block">
+    <div class="block-header">
+      <p class="session-tag">Session 3</p>
+      <p class="session-name">Evening<br>Unwind</p>
+      <div class="session-meta">
+        <span class="meta-pill">⏱ 15 min</span>
+        <span class="meta-pill">🌙 P.M.</span>
+        <span class="focus-badge">Mobility + Flow</span>
+      </div>
+    </div>
+    <div class="exercises">
+      <div class="ex-row">
+        <span class="ex-num">1</span>
+        <span class="ex-name">World's Greatest Stretch <small>each side</small></span>
+        <span class="ex-reps">5 each</span>
+      </div>
+      <div class="ex-row">
+        <span class="ex-num">2</span>
+        <span class="ex-name">Bodyweight Squat to Stand <small>slow, full depth</small></span>
+        <span class="ex-reps">10 reps</span>
+      </div>
+      <div class="ex-row">
+        <span class="ex-num">3</span>
+        <span class="ex-name">Bear Crawl <small>forward + back</small></span>
+        <span class="ex-reps">30 sec</span>
+      </div>
+      <div class="ex-row">
+        <span class="ex-num">4</span>
+        <span class="ex-name">90/90 Hip Switches <small>floor stretch</small></span>
+        <span class="ex-reps">8 each way</span>
+      </div>
+      <div class="ex-row">
+        <span class="ex-num">5</span>
+        <span class="ex-name">Cat-Cow + Thread the Needle <small>spinal flow</small></span>
+        <span class="ex-reps">10 reps</span>
+      </div>
+      <div class="ex-row">
+        <span class="ex-num">6</span>
+        <span class="ex-name">Child's Pose → Downdog <small>flow between</small></span>
+        <span class="ex-reps">6 flows</span>
+      </div>
+    </div>
+    <div class="structure-note">
+      <strong>Format:</strong> 1–2 rounds, no rush. Focus on breath and range of motion. Wind-down friendly — won't spike cortisol before sleep.
+    </div>
+  </div>
+
+</div>
+
+<div class="tips-section">
+  <h3>⚡ How This Fits Your Week</h3>
+  <div class="tips-grid">
+    <div class="tip">
+      <span class="tip-icon">🏋️</span>
+      <p class="tip-text"><strong>On barbell days</strong> — morning ignite can be a warm-up. Skip or shorten midday if lifting heavy.</p>
+    </div>
+    <div class="tip">
+      <span class="tip-icon">🌿</span>
+      <p class="tip-text"><strong>Co-op teaching days</strong> — midday reset is perfect for a parking lot or nature area break.</p>
+    </div>
+    <div class="tip">
+      <span class="tip-icon">🔋</span>
+      <p class="tip-text"><strong>Billing-heavy weeks</strong> — evening unwind is the last to drop. It's only floor work and takes the edge off stress.</p>
+    </div>
+    <div class="tip">
+      <span class="tip-icon">💪</span>
+      <p class="tip-text"><strong>Progressive overload</strong> — add reps or slow down the tempo each week. Tempo (3-sec lowering) adds challenge without space or gear.</p>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
